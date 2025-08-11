@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عبيلوا ووديلوا</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.5s;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        
+        .main-button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .main-button:hover {
+            background-color: #2980b9;
+        }
+        
+        .team-buttons {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .team-button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            margin: 0 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .team-button:hover {
+            background-color: #c0392b;
+        }
+        
+        .formation {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 500px;
+            display: none;
+        }
+        
+        .countdown {
+            font-size: 1.5em;
+            margin: 20px 0;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .gbaha-message {
+            display: none;
+            background-color: #2ecc71;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>عبيلوا ووديلوا</h1>
+        
+        <button class="main-button" onclick="showBookingOptions()">اعرض تشكيلات الحجز</button>
+        
+        <div id="teamOptions" class="team-buttons" style="display:none;">
+            <button class="team-button" onclick="showFormation('mister')">مستر</button>
+            <button class="team-button" onclick="showFormation('moadh')">معاذ</button>
+        </div>
+        
+        <div id="misterFormation" class="formation">
+            <h2>تشكيلة مستر:</h2>
+            <p>مستر مؤيد سيف فحلة بيكا</p>
+        </div>
+        
+        <div id="moadhFormation" class="formation">
+            <h2>تشكيلة معاذ:</h2>
+            <p>معاذ عبدالقادر حسن رودري زازا</p>
+        </div>
+        
+        <div class="countdown" id="matchCountdown"></div>
+        
+        <button class="main-button" onclick="showGbaha()">عبيلوا ووديلوا</button>
+        
+        <div id="gbahaMessage" class="gbaha-message">
+            <h2>غببه!</h2>
+            <p>امثي امثييي مروح</p>!</p>
+        </div>
+    </div>
+
+    <script>
+        // عرض خيارات الفريق
+        function showBookingOptions() {
+            document.getElementById('teamOptions').style.display = 'flex';
+        }
+        
+        // عرض تشكيلة الفريق المحدد
+        function showFormation(team) {
+            document.getElementById('misterFormation').style.display = 'none';
+            document.getElementById('moadhFormation').style.display = 'none';
+            
+            if (team === 'mister') {
+                document.getElementById('misterFormation').style.display = 'block';
+            } else if (team === 'moadh') {
+                document.getElementById('moadhFormation').style.display = 'block';
+            }
+        }
+        
+        // عرض رسالة غببه
+        function showGbaha() {
+            document.getElementById('gbahaMessage').style.display = 'block';
+        }
+        
+        // عد تنازلي للمباراة (8 مساءً بتوقيت فلسطين)
+        function updateCountdown() {
+            const now = new Date();
+            const matchTime = new Date();
+            
+            // تحديد الساعة 8 مساءً
+            matchTime.setHours(20, 0, 0, 0);
+            
+            // إذا كانت الساعة الآن بعد 8 مساءً، نضيف يومًا
+            if (now > matchTime) {
+                matchTime.setDate(matchTime.getDate() + 1);
+            }
+            
+            const diff = matchTime - now;
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('matchCountdown').innerHTML = 
+                `موعد المباراة: 8 مساءً (بتوقيت فلسطين)<br>الوقت المتبقي: ${hours} ساعة ${minutes} دقيقة ${seconds} ثانية`;
+        }
+        
+        // تحديث العد التنازلي كل ثانية
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // التشغيل الأولي
+    </script>
+</body>
+</html>
